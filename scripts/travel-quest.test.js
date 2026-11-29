@@ -437,7 +437,7 @@ describe('public trips pages', () => {
     expect(html).toContain('href="./norway-finland-2027/"');
     expect(html).toContain('href="./seychelles-2027/"');
     expect(html).toContain('href="./bali-2027/"');
-    expect(html).toContain('Hong Kong &amp; Macau family trip, 9–17 Jan 2027');
+    expect(html).toContain('Hong Kong &amp; Macau family trip, 8–17 Jan 2027');
     expect(html).toContain("Ashok &amp; his wife's Arctic honeymoon: Norway + Finnish Lapland, 23–28 Feb 2027");
     expect(html).toContain("Ashok &amp; his wife's Seychelles honeymoon, 23–28 Feb 2027");
     expect(html).toContain('Ashok &amp; wife — Bali + stopover honeymoon (23–28 Feb 2027)');
@@ -451,6 +451,10 @@ describe('public trips pages', () => {
     const page = readFileSync(file, 'utf8');
     expect(statSync(file).size).toBeLessThan(25 * 1024 * 1024);
     expect(page).toContain('name="robots" content="noindex, nofollow"');
+    expect(page).toContain('8–17 Jan 2027');
+    expect(page).toContain('Your flights');
+    expect(page).toContain('Need to know');
+    expect(page).toContain('Booked.');
     expect(page).not.toMatch(/<script[^>]+src=/i);
   });
 

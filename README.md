@@ -148,6 +148,14 @@ No auth (public URL for now).
 | AVL | +2x | AVGO | AVGO family |
 | AVS | -1x | AVGO | AVGO family (optional) |
 | PLTZ | -2x | PLTR | PLTR family |
+| ANTC | +2x | ANT | ANT family |
+| ANTQ | -2x | ANT | ANT family |
+| AIL | +2x | ANT | ANT family |
+| ANS | -2x | ANT | ANT family |
+| ANTO | +2x | ANT | ANT family |
+| ANTD | -2x | ANT | ANT family |
+| ANUU | +2x | ANT | ANT family |
+| ANDD | -2x | ANT | ANT family |
 
 ## Bull/bear cross-check caveat
 

@@ -12,6 +12,7 @@ export const RESEARCH_UNIVERSE: UniverseRow[] = [
   { symbol: 'QCOM', name: 'Qualcomm', sortOrder: 8, sectorNote: 'Mobile / RF' },
   { symbol: 'AMAT', name: 'Applied Materials', sortOrder: 9, sectorNote: 'Equipment' },
   { symbol: 'LRCX', name: 'Lam Research', sortOrder: 10, sectorNote: 'Equipment' },
+  { symbol: 'ANT', name: 'Anthropic', sortOrder: 11, sectorNote: 'AI' },
 ];
 
 /**
@@ -53,4 +54,13 @@ export const RESEARCH_SEED_MAPS: Array<{
   // Marvell — Direxion MRVU first (primary), GraniteShares MVLL
   { underlying: 'MRVL', etf: 'MRVU', direction: 'bull', factor: 2 },
   { underlying: 'MRVL', etf: 'MVLL', direction: 'bull', factor: 2 },
+  // Anthropic — Defiance primary long/short, plus other verified 2x single-stock ETFs
+  { underlying: 'ANT', etf: 'ANTC', direction: 'bull', factor: 2 },
+  { underlying: 'ANT', etf: 'ANTQ', direction: 'bear', factor: -2 },
+  { underlying: 'ANT', etf: 'AIL', direction: 'bull', factor: 2 },
+  { underlying: 'ANT', etf: 'ANS', direction: 'bear', factor: -2 },
+  { underlying: 'ANT', etf: 'ANTO', direction: 'bull', factor: 2 },
+  { underlying: 'ANT', etf: 'ANTD', direction: 'bear', factor: -2 },
+  { underlying: 'ANT', etf: 'ANUU', direction: 'bull', factor: 2 },
+  { underlying: 'ANT', etf: 'ANDD', direction: 'bear', factor: -2 },
 ];

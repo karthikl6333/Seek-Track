@@ -73,7 +73,14 @@ export async function addResearchUniverseSymbol(input: {
     await query(
       `INSERT INTO pair_cache (etf, underlying, factor, theme, source, raw_name, resolved_at)
        VALUES ($1, $2, $3, $4, 'seed', NULL, NOW())
-       ON CONFLICT (etf) DO NOTHING`,
+       ON CONFLICT (etf) DO UPDATE SET
+         underlying = EXCLUDED.underlying,
+         factor = EXCLUDED.factor,
+         theme = EXCLUDED.theme,
+         source = EXCLUDED.source,
+         raw_name = COALESCE(EXCLUDED.raw_name, pair_cache.raw_name),
+         resolved_at = NOW()
+       WHERE pair_cache.source IS DISTINCT FROM 'override'`,
       [m.etf, m.underlying, m.factor, `${m.underlying} family`],
     );
   }

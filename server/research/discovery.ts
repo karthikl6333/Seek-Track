@@ -19,6 +19,7 @@ const DISCOVERY_CANDIDATES: Record<string, string[]> = {
   LRCX: [],
   SNDK: ['SNXX', 'SNDQ'],
   MRVL: ['MRVU', 'MVLL'],
+  ANT: ['ANTC', 'ANTQ', 'AIL', 'ANS', 'ANTO', 'ANTD', 'ANUU', 'ANDD'],
 };
 
 /** Company-name → whole-word tokens that may appear in ETF product names. */
@@ -45,6 +46,7 @@ const UNDERLYING_COMPANY_WORDS: Record<string, string[]> = {
   AMAT: ['APPLIED MATERIALS', 'AMAT'],
   LRCX: ['LAM RESEARCH', 'LRCX'],
   AVAV: ['AEROVIRONMENT', 'AVAV'],
+  ANT: ['ANTHROPIC', 'ANT'],
 };
 
 /**

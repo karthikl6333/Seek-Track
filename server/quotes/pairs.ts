@@ -27,6 +27,14 @@ export const SEED_PAIRS: PairDef[] = [
     source: 'seed',
   },
   { etf: 'PLTZ', underlying: 'PLTR', factor: -2, theme: 'PLTR family', source: 'seed' },
+  { etf: 'ANTC', underlying: 'ANT', factor: 2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANTQ', underlying: 'ANT', factor: -2, theme: 'ANT family', source: 'seed' },
+  { etf: 'AIL', underlying: 'ANT', factor: 2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANS', underlying: 'ANT', factor: -2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANTO', underlying: 'ANT', factor: 2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANTD', underlying: 'ANT', factor: -2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANUU', underlying: 'ANT', factor: 2, theme: 'ANT family', source: 'seed' },
+  { etf: 'ANDD', underlying: 'ANT', factor: -2, theme: 'ANT family', source: 'seed' },
 ];
 
 const seedByEtf = new Map(SEED_PAIRS.map((p) => [p.etf, p]));
@@ -37,7 +45,7 @@ for (const p of SEED_PAIRS) {
   seedByUnder.set(p.underlying, list);
 }
 
-/** Per isolate: seed rows are inserted once (ON CONFLICT DO NOTHING), not on every pairs read. */
+/** Per isolate: seed rows are upserted once (non-override only), not on every pairs read. */
 let seedPairsEnsured = false;
 
 export async function ensureSeedPairsCached(): Promise<void> {
@@ -51,10 +59,19 @@ export async function ensureSeedPairsCached(): Promise<void> {
     params.push(p.etf, p.underlying, p.factor, p.theme, 'seed');
   });
   if (params.length > 100) throw new Error('SEED_PAIRS exceeds D1 bound-parameter limit');
+  // Seeds win over prior yahoo/discovery rows (e.g. ANTQ wrongly cached as underlying DAILY),
+  // but never clobber an explicit user override.
   await query(
     `INSERT INTO pair_cache (etf, underlying, factor, theme, source, raw_name, resolved_at)
      VALUES ${values.join(', ')}
-     ON CONFLICT (etf) DO NOTHING`,
+     ON CONFLICT (etf) DO UPDATE SET
+       underlying = EXCLUDED.underlying,
+       factor = EXCLUDED.factor,
+       theme = EXCLUDED.theme,
+       source = EXCLUDED.source,
+       raw_name = COALESCE(EXCLUDED.raw_name, pair_cache.raw_name),
+       resolved_at = NOW()
+     WHERE pair_cache.source IS DISTINCT FROM 'override'`,
     params,
   );
   seedPairsEnsured = true;
@@ -131,6 +148,46 @@ export function parseLeverageFromName(name: string): {
   return { factor, bull };
 }
 
+/** Product-name words that are not equity tickers (avoids "DAILY family" from "…Short Daily ETF"). */
+const RESERVED_UNDERLYING_TOKENS = new Set([
+  'DAILY',
+  'SHORT',
+  'LONG',
+  'BULL',
+  'BEAR',
+  'TARGET',
+  'ETF',
+  'ETFS',
+  'FUND',
+  'FUNDS',
+  'TRUST',
+  'SHARE',
+  'SHARES',
+  'LEVERAGE',
+  'INVERSE',
+  'INV',
+  'INDEX',
+  'PLUS',
+  'ULTRA',
+  'TIMES',
+  'THE',
+  'FOR',
+  'AND',
+  'OF',
+  'ON',
+  'VS',
+  'WITH',
+  'CLASS',
+  'DEFIANCE',
+  'DIREXION',
+  'TRADR',
+]);
+
+function isPlausibleUnderlying(token: string | undefined, etfUp: string): token is string {
+  if (!token) return false;
+  return /^[A-Z]{1,5}$/.test(token) && token !== etfUp && !RESERVED_UNDERLYING_TOKENS.has(token);
+}
+
 /** Guess underlying ticker from name tokens / common patterns. */
 export function guessUnderlying(name: string, etf: string): string | null {
   const upper = name.toUpperCase();
@@ -140,11 +197,12 @@ export function guessUnderlying(name: string, etf: string): string | null {
   const onMatch = upper.match(
     /\b(?:ON|OF|UNDERLYING|TRACKS?|VS\.?)\s+([A-Z]{1,5})\b/,
   );
-  if (onMatch && onMatch[1] !== etfUp) return onMatch[1];
+  if (isPlausibleUnderlying(onMatch?.[1], etfUp)) return onMatch[1];
 
-  // Common product-name shapes: Long TICKER, Short TICKER, Daily TICKER Bull/Bear,
-  // 2X Long TICKER, TICKER Daily — ticker must be 2–5 letters and ≠ ETF symbol.
+  // Common product-name shapes. Prefer "2X ANT Short" (ticker before long/short)
+  // over "Short Daily" / "… Daily ETF", which otherwise capture reserved words.
   const shapePatterns: RegExp[] = [
+    /\b(?:\d+(?:\.\d+)?)\s*X\s+([A-Z]{1,5})\s+(?:LONG|SHORT|BULL|BEAR)\b/,
     /\b(?:\d+(?:\.\d+)?\s*X\s+)?(?:LONG|SHORT)\s+([A-Z]{2,5})\b/,
     /\bDAILY\s+([A-Z]{2,5})\s+(?:BULL|BEAR|LONG|SHORT)\b/,
     /\b([A-Z]{2,5})\s+DAILY\b/,
@@ -152,7 +210,7 @@ export function guessUnderlying(name: string, etf: string): string | null {
   ];
   for (const re of shapePatterns) {
     const m = upper.match(re);
-    if (m && m[1] && m[1] !== etfUp) return m[1];
+    if (isPlausibleUnderlying(m?.[1], etfUp)) return m[1];
   }
 
   // Known company-name → ticker hints
@@ -179,6 +237,7 @@ export function guessUnderlying(name: string, etf: string): string | null {
     [/\bQUALCOMM\b|\bQCOM\b/, 'QCOM'],
     [/\bAPPLIED MATERIALS\b|\bAMAT\b/, 'AMAT'],
     [/\bLAM RESEARCH\b|\bLRCX\b/, 'LRCX'],
+    [/\bANTHROPIC\b/, 'ANT'],
   ];
   for (const [re, ticker] of hints) {
     if (re.test(upper)) return ticker;

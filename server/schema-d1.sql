@@ -314,3 +314,12 @@ CREATE TABLE IF NOT EXISTS plan_rule_notifications (
 );
 
 CREATE INDEX IF NOT EXISTS plan_rule_notifications_rule_idx ON plan_rule_notifications (rule_id);
+
+-- v5: Overview "Tax details" tile. One row holding the parsed summary of the uploaded Schwab
+-- Realized Gain/Loss CSV (summary JSON only; the CSV itself and the trades ledger are not stored here).
+CREATE TABLE IF NOT EXISTS tax_gain_loss (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  file_name TEXT NOT NULL,
+  uploaded_at TEXT NOT NULL,
+  summary TEXT NOT NULL
+);

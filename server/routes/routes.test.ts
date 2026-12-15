@@ -67,6 +67,9 @@ const EXPECTED = [
   'GET /api/ideas/:slug',
   'GET /api/ideas/:slug/img/:name',
   'GET /api/ideas/:slug/page',
+  'GET /api/tax-details',
+  'PUT /api/tax-details',
+  'DELETE /api/tax-details',
 ];
 
 describe('API route table', () => {

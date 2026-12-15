@@ -12,7 +12,7 @@ import { Watchlist, type WatchlistRef } from './Watchlist';
 import { Calculator } from './Calculator';
 import { CsvImport } from './CsvImport';
 import { AlertManager, type AlertManagerRef } from './AlertManager';
-import { PlanVsPrice } from './PlanVsPrice';
+import { TaxDetails } from './TaxDetails';
 import { TickerLink } from '../../components/TickerLink';
 import { PriceFlash } from '../../components/PriceFlash';
 import { STALE_AFTER_MS, staleAge } from '../../lib/marks';
@@ -585,11 +585,7 @@ export function Overview({ store, watchlistRef }: { store: Store; watchlistRef?:
             watchlistSymbols={[]}
           />
           <CsvImport onImport={store.importCsvText} lastResult={store.importResult} />
-          <PlanVsPrice
-            positions={visibleOpen}
-            marks={store.marks}
-            compact={false}
-          />
+          <TaxDetails />
         </div>
       </div>
     </div>

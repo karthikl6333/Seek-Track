@@ -12,8 +12,9 @@
  * v4: watchlist_quotes.short_name (company name for the Overview watchlist) plus fundamentals columns
  *     shares_outstanding, cap_price, fundamentals_updated_at (market cap, refreshed <= once/24h); added to
  *     existing DBs by ensureColumn in db-d1.ts
+ * v5: tax_gain_loss (Overview Tax details tile: parsed Schwab realized gain/loss summary)
  */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /** sha256 of server/schema-d1.sql (LF line endings) at SCHEMA_VERSION. */
-export const SCHEMA_SHA256 = 'a2b569bd726cfda2238575e2a1659804aa9cfdd9c8e239e1e7f338336fe626ab';
+export const SCHEMA_SHA256 = '32e86b64e57c99a629811d9e177e96b94f437649b90adfbf5e6573c2b4460989';

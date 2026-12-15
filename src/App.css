@@ -1587,3 +1587,66 @@ button.linkish:hover { opacity: 0.85; }
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* Overview "Tax details" tile (replaces Plan vs price in the side column) */
+.tax-details { min-width: 0; }
+.tax-details-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tax-details-head h3 { margin: 0; }
+.tax-details-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.tax-details-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.tax-details-grid {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 8px;
+}
+.tax-details-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.tax-details-row dt { margin: 0; font-size: 13px; min-width: 0; }
+.tax-details-row dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tax-details-row:last-child { border-bottom: none; }
+.tax-details-meta {
+  font-size: 12px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.tax-details-empty { margin: 10px 0 0; font-size: 13px; }
+.tax-details-warnings {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.tax-details-error {
+  color: var(--neg, #e5484d);
+  font-size: 12px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .tax-details-row dd { font-size: 16px; }
+  .tax-details-row dt { font-size: 12px; }
+}

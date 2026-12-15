@@ -292,3 +292,28 @@ export async function deletePlanRule(id: string): Promise<{ ok: boolean }> {
     method: 'DELETE',
   });
 }
+
+// ---- Overview "Tax details" (Schwab realized gain/loss summary, stored server-side in D1) ----
+
+export interface TaxDetailsRecord {
+  fileName: string;
+  uploadedAt: string;
+  summary: import('../lib/taxGainLoss').TaxGainLossSummary;
+}
+
+export async function loadTaxDetails(): Promise<TaxDetailsRecord | null> {
+  const r = await api<{ details: TaxDetailsRecord | null }>('/api/tax-details?fresh=1');
+  return r.details ?? null;
+}
+
+export async function saveTaxDetailsCsv(csvText: string, fileName: string): Promise<TaxDetailsRecord> {
+  const r = await api<{ details: TaxDetailsRecord }>('/api/tax-details', {
+    method: 'PUT',
+    body: JSON.stringify({ csvText, fileName }),
+  });
+  return r.details;
+}
+
+export async function deleteTaxDetails(): Promise<void> {
+  await api<{ details: null }>('/api/tax-details', { method: 'DELETE' });
+}

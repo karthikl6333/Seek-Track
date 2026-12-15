@@ -108,7 +108,7 @@ describe('schema version guard', () => {
 
   it('v2 fixture really is the pre-plan schema', () => {
     expect(schemaV2).not.toMatch(/plan_rules/);
-    expect(SCHEMA_VERSION).toBe(4);
+    expect(SCHEMA_VERSION).toBeGreaterThanOrEqual(4);
   });
 });
 
@@ -120,7 +120,7 @@ describe('prod v2 → current migration', () => {
     await ensureSchema();
 
     expect(tables()).toEqual(expect.arrayContaining(['plan_rules', 'plan_rule_notifications']));
-    expect(version()).toBe(4);
+    expect(version()).toBe(SCHEMA_VERSION);
     const seeded = rules();
     expect(seeded).toHaveLength(SEED_RULES.length);
     expect(seeded.map((r) => r[0])).toEqual(SEED_RULES.map(seedRuleId).sort());
@@ -142,7 +142,7 @@ describe('prod v2 → current migration', () => {
 
   it('a fresh (empty) DB also ends at the current version with the rules seeded once', async () => {
     await ensureSchema();
-    expect(version()).toBe(4);
+    expect(version()).toBe(SCHEMA_VERSION);
     expect(rules()).toHaveLength(SEED_RULES.length);
   });
 
@@ -222,7 +222,7 @@ describe('prod v3 → v4 migration (watchlist_quotes.short_name + fundamentals c
     await ensureSchema();
 
     for (const c of V4_COLUMNS) expect(wqColumns()).toContain(c);
-    expect(version()).toBe(4);
+    expect(version()).toBe(SCHEMA_VERSION);
     const row = sqlite.exec("SELECT last, market_cap, week52_high, short_name, shares_outstanding, cap_price, fundamentals_updated_at FROM watchlist_quotes WHERE symbol = 'AVGO'")[0]
       .values[0];
     expect(row).toEqual([327.13, 1.5e12, 495, null, null, null, null]);
@@ -238,7 +238,7 @@ describe('prod v3 → v4 migration (watchlist_quotes.short_name + fundamentals c
     __resetSchemaStateForTests();
     await ensureSchema();
     for (const c of V4_COLUMNS) expect(wqColumns().filter((x) => x === c)).toHaveLength(1);
-    expect(version()).toBe(4);
+    expect(version()).toBe(SCHEMA_VERSION);
   });
 
   it('a DB already on the earlier v4 (short_name only) picks up the remaining columns', async () => {

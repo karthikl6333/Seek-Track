@@ -41,20 +41,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(01).jpg",
   "bytes": 1724297
  },
- "cameron": {
-  "title": "File:001 Cameron Highlands Scenery.jpg",
-  "artist": "Anandajoti",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:001_Cameron_Highlands_Scenery.jpg",
-  "bytes": 309841
- },
- "ipoh": {
-  "title": "File:030 Ipoh Enlightened Heart Elevated Balconies.jpg",
-  "artist": "Anandajoti",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:030_Ipoh_Enlightened_Heart_Elevated_Balconies.jpg",
-  "bytes": 733464
- },
  "penang": {
   "title": "File:Penang Malaysia Street-art-26.jpg",
   "artist": "CEphoto, Uwe Aranas",
@@ -82,12 +68,5 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sunway_Lagoon_view_from_Sunway_Resort_Hotel.jpg",
   "bytes": 1018914
- },
- "melaka": {
-  "title": "File:2016 Malakka, Stadhuys (01).jpg",
-  "artist": "Marcin Konsek",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Stadhuys_(01).jpg",
-  "bytes": 626123
  }
 }
